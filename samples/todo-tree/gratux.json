@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.todo-tree",
+  "name": "TODO Tree",
+  "description": "Scans the workspace for TODO, FIXME, HACK and XXX comments and jumps to them.",
+  "version": "1.0.0",
+  "publisher": "gratux-samples",
+  "categories": [
+    "Productivity",
+    "Navigation"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "permissions": [
+    "workspace.read",
+    "filesystem.read",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "todoTree.scan",
+        "title": "TODO Tree: Scan workspace",
+        "category": "TODO Tree"
+      }
+    ]
+  }
+}

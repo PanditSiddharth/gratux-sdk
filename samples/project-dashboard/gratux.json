@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.project-dashboard",
+  "name": "Project Dashboard",
+  "description": "A WebView panel with project statistics, device information and quick actions.",
+  "version": "1.0.0",
+  "publisher": "gratux-samples",
+  "categories": [
+    "UI",
+    "Utility"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "permissions": [
+    "workspace.read",
+    "android.clipboard",
+    "ui.sidebar",
+    "ui.panel",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "views": [
+      {
+        "id": "projectDashboard",
+        "title": "Project Dashboard",
+        "location": "panel"
+      }
+    ],
+    "commands": [
+      {
+        "id": "projectDashboard.open",
+        "title": "Dashboard: Open",
+        "category": "Dashboard"
+      },
+      {
+        "id": "projectDashboard.refresh",
+        "title": "Dashboard: Refresh",
+        "category": "Dashboard"
+      }
+    ]
+  }
+}

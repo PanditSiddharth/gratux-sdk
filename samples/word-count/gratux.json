@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.word-count",
+  "name": "Word Count",
+  "description": "Live word, character and line count in the status bar, plus a statistics command.",
+  "version": "1.0.0",
+  "publisher": "gratux-samples",
+  "categories": [
+    "Editing",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "permissions": [
+    "editor.read",
+    "commands.register",
+    "ui.statusbar",
+    "ui.notifications"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "wordCount.show",
+        "title": "Word Count: Show statistics",
+        "category": "Word Count"
+      }
+    ]
+  }
+}

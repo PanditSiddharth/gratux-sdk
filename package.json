@@ -1,0 +1,53 @@
+{
+  "name": "@gratux/sdk",
+  "version": "1.0.0",
+  "description": "TypeScript-first SDK for building Gratux Native extensions",
+  "license": "MIT",
+  "keywords": [
+    "gratux",
+    "extension",
+    "android",
+    "ide"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "require": "./dist/manifest.js",
+      "default": "./dist/manifest.js"
+    },
+    "./host": {
+      "types": "./dist/host-entry.d.ts",
+      "require": "./dist/host-entry.js",
+      "default": "./dist/host-entry.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:host": "npm run build && node scripts/build-host-asset.mjs",
+    "build:assets": "npm run build && node scripts/build-host-asset.mjs && node scripts/build-samples.mjs",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "validate": "node scripts/validate-extension.mjs",
+    "build:samples": "node scripts/build-samples.mjs",
+    "typecheck:samples": "tsc -p tsconfig.samples.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

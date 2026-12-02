@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.terminal-runner",
+  "name": "Quick Runner",
+  "description": "Runs the active file in a real Gratux terminal (Node, Python, shell, Go) and keeps the output in a channel.",
+  "version": "1.0.0",
+  "publisher": "gratux-samples",
+  "categories": [
+    "Terminal",
+    "Utility"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "permissions": [
+    "editor.read",
+    "terminal.execute",
+    "terminal.read",
+    "workspace.read",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "quickRunner.run",
+        "title": "Runner: Run active file",
+        "category": "Runner"
+      },
+      {
+        "id": "quickRunner.runSelection",
+        "title": "Runner: Run in terminal",
+        "category": "Runner"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "your-name.hello-view",
+  "name": "Hello View",
+  "description": "A minimal WebView view contribution.",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "permissions": ["ui.sidebar", "ui.panel", "ui.notifications"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "views": [
+      { "id": "helloView", "title": "Hello View", "location": "panel" }
+    ]
+  }
+}

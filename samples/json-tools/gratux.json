@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.json-tools",
+  "name": "JSON Tools",
+  "description": "Format, minify and sort JSON documents without leaving the editor.",
+  "version": "1.0.0",
+  "publisher": "gratux-samples",
+  "categories": [
+    "Editing",
+    "Utility"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "permissions": [
+    "editor.read",
+    "editor.write",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "activationEvents": [
+    "onCommand:jsonTools.format",
+    "onCommand:jsonTools.minify",
+    "onCommand:jsonTools.sortKeys"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "jsonTools.format",
+        "title": "JSON: Format document",
+        "category": "JSON"
+      },
+      {
+        "id": "jsonTools.minify",
+        "title": "JSON: Minify document",
+        "category": "JSON"
+      },
+      {
+        "id": "jsonTools.sortKeys",
+        "title": "JSON: Sort keys",
+        "category": "JSON"
+      }
+    ]
+  }
+}

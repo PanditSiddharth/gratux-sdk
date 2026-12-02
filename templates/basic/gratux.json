@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "your-name.hello-gratux",
+  "name": "Hello Gratux",
+  "description": "A minimal Gratux Native extension.",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "permissions": ["commands.register", "ui.notifications"],
+  "activationEvents": ["onCommand:helloGratux.run"],
+  "contributes": {
+    "commands": [
+      { "id": "helloGratux.run", "title": "Hello: Greet", "category": "Hello" }
+    ]
+  }
+}
