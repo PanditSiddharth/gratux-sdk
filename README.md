@@ -5,8 +5,9 @@ status bar items, WebView views, editor edits, terminals, language features, fil
 network, storage, Android APIs and AI — all backed by the Android runtime, with no
 simulated behaviour.
 
-> The SDK is not published to npm. Extensions bundle their code with
-> `@gratux/sdk` kept **external**; the app injects the API at runtime via
+> The SDK is published on npm as [`@gratux/sdk`](https://www.npmjs.com/package/@gratux/sdk).
+> Add it as a development dependency for types and tooling. Extension bundles must keep
+> `@gratux/sdk` **external**; the app injects the API at runtime via
 > `require("@gratux/sdk")`.
 
 ## Quick start
@@ -53,6 +54,13 @@ Bundle and validate:
 npx esbuild src/extension.ts --bundle --format=cjs --platform=neutral \
   --target=es2020 --external:@gratux/sdk --outfile=dist/extension.js
 node /path/to/gratux-sdk/scripts/validate-extension.mjs .
+```
+
+Install the SDK in an extension project for TypeScript declarations and editor
+autocomplete:
+
+```bash
+npm install --save-dev @gratux/sdk esbuild
 ```
 
 Pack a `.gxpkg` (zip with `gratux.json` and `dist/extension.js` at the root) and
@@ -150,6 +158,28 @@ The authoritative validation lives in the Android app
 
 See [`../docs/EXTENSION_PLATFORM.md`](../docs/EXTENSION_PLATFORM.md) for the full
 architecture, lifecycle and roadmap.
+
+## Publishing to npm
+
+The `publish.yml` GitHub Actions workflow tests and builds the SDK on pushes to
+`main` that change SDK source, build scripts, templates, or package metadata. It
+publishes a version only when that version is not already on npm; bump
+`package.json` and `package-lock.json` for each release. The workflow uses npm
+Trusted Publishing with GitHub Actions OIDC and does not need an npm token.
+
+Configure the package's **Trusted Publisher** settings on npmjs.com:
+
+| Field | Value |
+| --- | --- |
+| Publisher | GitHub Actions |
+| Organization or user | `PanditSiddharth` |
+| Repository | `gratux-sdk` |
+| Workflow filename | `publish.yml` |
+| Environment name | Leave blank |
+| Allowed action | Enable direct `npm publish` |
+
+The workflow also supports manual runs from the GitHub Actions tab. Re-running
+without a version bump safely skips a version that has already been published.
 
 ## Scripts
 
