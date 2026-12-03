@@ -5,6 +5,8 @@ status bar items, WebView views, editor edits, terminals, language features, fil
 network, storage, Android APIs and AI — all backed by the Android runtime, with no
 simulated behaviour.
 
+**Links:** [Gratux Marketplace](https://gratux.studic.in) · [SDK documentation](https://gratux.studic.in/docs)
+
 > The SDK is published on npm as [`@gratux/sdk`](https://www.npmjs.com/package/@gratux/sdk).
 > Add it as a development dependency for types and tooling. Extension bundles must keep
 > `@gratux/sdk` **external**; the app injects the API at runtime via
