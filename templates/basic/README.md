@@ -5,7 +5,7 @@ A minimal code extension: one command, one notification.
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build   # builds the SDK once
 npx esbuild templates/basic/src/extension.ts --bundle --format=cjs \
   --platform=neutral --external:@gratux/sdk \

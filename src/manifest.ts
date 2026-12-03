@@ -89,6 +89,13 @@ export interface ViewContribution {
   icon?: string;
 }
 
+export interface FileOpenerContribution {
+  title: string;
+  extensions: string[];
+  command: string;
+  priority?: number;
+}
+
 export interface LanguageContribution {
   id: string;
   extensions?: string[];
@@ -134,6 +141,7 @@ export interface Contributions {
   keybindings?: KeybindingContribution[];
   menus?: MenuContribution[];
   views?: ViewContribution[];
+  fileOpeners?: FileOpenerContribution[];
   languages?: LanguageContribution[];
   languageServers?: LanguageServerContribution[];
   configuration?: ConfigurationSchema;

@@ -12,7 +12,6 @@ simulated behaviour.
 ## Quick start
 
 ```bash
-cd sdk
 npm install
 npm run build        # compile the SDK (dist/)
 npm test             # node:test suite
@@ -53,12 +52,12 @@ Bundle and validate:
 ```bash
 npx esbuild src/extension.ts --bundle --format=cjs --platform=neutral \
   --target=es2020 --external:@gratux/sdk --outfile=dist/extension.js
-node ../sdk/scripts/validate-extension.mjs .
+node /path/to/gratux-sdk/scripts/validate-extension.mjs .
 ```
 
 Pack a `.gxpkg` (zip with `gratux.json` and `dist/extension.js` at the root) and
 install it from **Extensions → Install from file**, or drop it into
-`app/src/main/assets/extensions/` and add a registry entry.
+`gratux/app/src/main/assets/extensions/` and add a registry entry.
 
 Templates: [`templates/basic`](templates/basic), [`templates/webview`](templates/webview).
 Working samples: [`samples/`](samples) — Word Count, TODO Tree, JSON Tools, Quick Runner,
@@ -88,9 +87,9 @@ The authoritative validation lives in the Android app
 | Module | What works |
 | --- | --- |
 | `commands` | register/unregister, execute contributed and built-in commands, list, onDidExecuteCommand |
-| `window` | status bar items, messages, quick picks, input boxes, custom dialogs, progress, output/log channels, WebView views, `showView` |
+| `window` | status bar items, messages, quick picks, input boxes, custom dialogs, progress, output/log channels, WebView views with package assets and `showView` |
 | `workspace` | root/folders, `findFiles`, `relativePath`, `openFile`, `saveAll`, watchers (creation/change/deletion events), configuration |
-| `fs` | read/write/exists/stat/list/create/delete/rename/copy — sandboxed to the workspace |
+| `fs` | text and binary reads, write/exists/stat/list/create/delete/rename/copy — sandboxed to the workspace |
 | `editor` | active document snapshot, selection, insert/replace/applyEdits, setSelection, reveal, save, find, replaceAll, line decorations, document/selection/save events |
 | `languages` | register languages and completion/hover/definition/reference/formatting/code-action/symbol providers, diagnostics |
 | `lsp` | register/start/stop language servers installed in the prefix, status |
@@ -98,7 +97,7 @@ The authoritative validation lives in the Android app
 | `network` | `fetch` (native HTTP), `cancelAll`, `createWebSocket` |
 | `storage` | per-extension key/value, secrets encrypted with an Android Keystore key |
 | `config` | global/workspace settings, update, change events |
-| `android` | notifications, clipboard, share, open URL, device info, document picker, lifecycle events |
+| `android` | notifications, clipboard, share, open URL, device info, document picker, text/binary document reads, lifecycle events |
 | `ai` | providers, models, one-shot requests, real streaming with cancellation |
 | `env` | app/SDK version, arch, prefix, home, workspace |
 | `permissions` | check/granted/declared |
@@ -127,7 +126,12 @@ The authoritative validation lives in the Android app
   host their own LSP transport or semantic-token provider.
 - WebSocket support is real but the host shares one JS sandbox: extensions are
   isolated by token + permission checks, not by V8 isolates.
-- WebView views render as an overlay panel (not docked into a native sidebar).
+- WebView views render in an expandable panel. Package-local JS/CSS/images load through
+  `webview.asWebviewUri`; remote page/resource loads require the `network.request`
+  permission. HTML video supports native fullscreen playback. Browser and PDF-reader
+  extensions can be built as WebView apps (PDF.js can be bundled as an extension asset).
+  `fs.readFileBytes` and `android.readDocumentBytes` return `Uint8Array` data for binary
+  formats; one native binary read is limited to 16 MB to bound memory use.
 - No VS Code / VSIX / Open VSX compatibility; the manifest and API are Gratux-native.
 
 ## Security model

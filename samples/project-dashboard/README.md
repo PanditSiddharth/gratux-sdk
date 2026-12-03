@@ -26,6 +26,6 @@ Open it from the command palette: **View: Project Dashboard**, or run
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build:samples
 ```

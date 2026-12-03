@@ -155,6 +155,7 @@ export interface Webview {
   readonly options: WebviewOptions;
   postMessage(message: unknown): Promise<boolean>;
   readonly onDidReceiveMessage: Event<unknown>;
+  /** Resolves a package-relative path or extension-local file path to a WebView URL. */
   asWebviewUri(path: string): Uri;
 }
 
@@ -261,6 +262,7 @@ export interface FileStat {
 
 export interface FileSystemApi {
   readFile(path: string): Promise<string>;
+  readFileBytes(path: string): Promise<Uint8Array>;
   readFileSync(path: string): string;
   writeFile(path: string, content: string): Promise<void>;
   writeFileSync(path: string, content: string): void;
@@ -550,6 +552,7 @@ export interface AndroidApi {
   getDeviceInfo(): DeviceInfo;
   pickDocument(options?: { mimeType?: string; multiple?: boolean }): Promise<PickedDocument[]>;
   readDocument(uri: string): Promise<string>;
+  readDocumentBytes(uri: string): Promise<Uint8Array>;
   writeDocument(uri: string, content: string): Promise<boolean>;
   readonly onDidChangeLifecycle: Event<{ state: "foreground" | "background" }>;
 }
@@ -606,6 +609,8 @@ export interface PermissionsApi {
   check(permission: string): boolean;
   getGranted(): string[];
   getDeclared(): string[];
+  /** Requests a declared permission from the user; approved choices are remembered. */
+  request(permission: string): Promise<boolean>;
   readonly onDidChange: Event<{ permission: string; granted: boolean }>;
 }
 

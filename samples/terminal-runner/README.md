@@ -26,6 +26,6 @@ Supported: `.js`, `.mjs`, `.cjs` (node), `.py` (python), `.sh` (bash),
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build:samples
 ```

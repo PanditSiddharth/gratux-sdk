@@ -17,11 +17,12 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createZip } from "./lib/zip.mjs";
+import { findGratuxAppAssets } from "./lib/app-assets.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const sdkRoot = resolve(here, "..");
 const samplesRoot = join(sdkRoot, "samples");
-const appAssets = resolve(sdkRoot, "..", "app", "src", "main", "assets", "extensions");
+const appAssets = join(findGratuxAppAssets(sdkRoot), "extensions");
 
 const KNOWN_PERMISSIONS = new Set([
   "editor.read",

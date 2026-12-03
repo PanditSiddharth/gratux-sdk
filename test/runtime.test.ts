@@ -23,6 +23,7 @@ const snapshot = {
 
 function harness() {
   const calls: Call[] = [];
+  const errors: string[] = [];
   const responses: Record<string, unknown> = {
     "editor.getState": snapshot,
     "workspace.info": { root: "/home/u", name: "u", folders: [{ path: "/home/u", name: "u" }] },
@@ -47,13 +48,20 @@ function harness() {
           return Promise.resolve({ saved: true });
         case "window.setStatusBarItem":
           return Promise.resolve({ ok: true });
+        case "permissions.request":
+          return Promise.resolve({ granted: true });
         case "terminal.read":
           return Promise.resolve("$ node demo.js\n42\n");
+        case "fs.readFileBytes":
+        case "android.readDocumentBytes":
+          return Promise.resolve("AP8=");
         default:
           return Promise.resolve({ ok: true });
       }
     },
-    log() {},
+    log(_level: string, message: string) {
+      errors.push(message);
+    },
   };
   const state = createState();
   const created = createExtensionApi({
@@ -62,9 +70,11 @@ function harness() {
     manifest: { id: "acme.test", name: "Test", __extensionPath: "/ext/acme.test" },
     transport,
     state,
-    log() {},
+    log(_level: string, message: string) {
+      errors.push(message);
+    },
   });
-  return { calls, state, api: created.api, context: created.context };
+  return { calls, errors, state, api: created.api, context: created.context, internal: created.internal };
 }
 
 test("editor.getText uses the native document snapshot", () => {
@@ -131,6 +141,50 @@ test("context follows the manifest extension path", () => {
   const { context } = harness();
   assert.equal(context.extensionPath, "/ext/acme.test");
   assert.equal(context.asAbsolutePath("dist/extension.js"), "/ext/acme.test/dist/extension.js");
+});
+
+test("binary workspace and picked-document reads preserve byte values", async () => {
+  const { api, calls } = harness();
+  assert.deepEqual(Array.from(await api.fs.readFileBytes("/home/u/doc.pdf")), [0, 255]);
+  assert.deepEqual(Array.from(await api.android.readDocumentBytes("content://documents/1")), [0, 255]);
+  assert.equal(calls.find((entry) => entry.method === "fs.readFileBytes")?.params.path, "/home/u/doc.pdf");
+  assert.equal(
+    calls.find((entry) => entry.method === "android.readDocumentBytes")?.params.uri,
+    "content://documents/1",
+  );
+});
+
+test("permissions.request asks the host for a declared permission", async () => {
+  const { api, calls } = harness();
+  assert.equal(await api.permissions.request("editor.read"), true);
+  assert.deepEqual(
+    calls.find((entry) => entry.method === "permissions.request")?.params,
+    { permission: "editor.read" },
+  );
+});
+
+test("webview asset URIs resolve only inside the extension package", () => {
+  const { errors, state, internal } = harness();
+  let assetUri = "";
+  state.webviewViews["demo.view"] = {
+    provider: {
+      resolveWebviewView(view) {
+        assetUri = view.webview.asWebviewUri("/ext/acme.test/media/player.js").toString();
+      },
+    },
+  };
+  internal.resolveWebviewView("demo.view", {});
+  assert.equal(assetUri, "https://gratux.extension/acme.test/media/player.js");
+
+  state.webviewViews["demo.view"] = {
+    provider: {
+      resolveWebviewView(view) {
+        view.webview.asWebviewUri("../secret.js");
+      },
+    },
+  };
+  internal.resolveWebviewView("demo.view", {});
+  assert.match(errors.at(-1) ?? "", /cannot escape the extension package/);
 });
 
 test("Uri, Position and Range helpers keep offsets consistent", () => {

@@ -96,6 +96,17 @@ for (const [index, view] of (contributes.views ?? []).entries()) {
   if (!view.id) errors.push(`contributes.views[${index}].id is required`);
   if (!view.title) errors.push(`contributes.views[${index}].title is required`);
 }
+for (const [index, opener] of (contributes.fileOpeners ?? []).entries()) {
+  if (!opener.command) errors.push(`contributes.fileOpeners[${index}].command is required`);
+  else if (!commandIds.has(opener.command)) {
+    errors.push(`contributes.fileOpeners[${index}] references undeclared command '${opener.command}'`);
+  }
+  if (!Array.isArray(opener.extensions) || opener.extensions.length === 0) {
+    errors.push(`contributes.fileOpeners[${index}].extensions must contain a file extension`);
+  } else if (opener.extensions.some((extension) => !/^[a-z0-9]+$/i.test(String(extension).trim().replace(/^\./, "")))) {
+    errors.push(`contributes.fileOpeners[${index}].extensions contains an invalid extension`);
+  }
+}
 
 if (errors.length === 0) {
   console.log(`✔ ${manifest.id} ${manifest.version} — ${manifest.name}`);

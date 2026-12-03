@@ -18,7 +18,7 @@ Live word, character and line statistics for the active document.
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build:samples
 ```
 

@@ -7,9 +7,10 @@ import { build } from "esbuild";
 import { statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { findGratuxAppAssets } from "./lib/app-assets.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outfile = resolve(here, "../../app/src/main/assets/extension-sdk.js");
+const outfile = resolve(findGratuxAppAssets(resolve(here, "..")), "extension-sdk.js");
 
 await build({
   entryPoints: [resolve(here, "../src/host-entry.ts")],

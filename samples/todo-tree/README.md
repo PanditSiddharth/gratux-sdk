@@ -20,6 +20,6 @@ lets you jump to any match.
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build:samples
 ```

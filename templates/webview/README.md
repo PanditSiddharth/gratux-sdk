@@ -5,7 +5,7 @@ A WebView view that exchanges messages with the extension.
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build   # builds the SDK once
 npx esbuild templates/webview/src/extension.ts --bundle --format=cjs \
   --platform=neutral --external:@gratux/sdk \

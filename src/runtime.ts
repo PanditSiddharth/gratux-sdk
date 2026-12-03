@@ -113,6 +113,13 @@ function selectorToJson(selector: DocumentSelector | undefined): unknown {
   return selector;
 }
 
+function decodeBase64(value: string): Uint8Array {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
 /** Creates the API object handed to one extension. */
 export interface ExtensionInternals {
   resolveWebviewView(viewId: string, payload: { title?: string; visible?: boolean }): void;
@@ -506,7 +513,23 @@ export function createExtensionApi(binding: HostBinding): {
           (result) => Boolean(result?.delivered),
         ),
       onDidReceiveMessage: emitters.message.event,
-      asWebviewUri: (path: string) => UriImpl.file(path),
+      asWebviewUri: (path: string) => {
+        const extensionPath = String(binding.manifest.__extensionPath ?? "").replace(/[\\/]+$/, "");
+        let relativePath = path;
+        if (path.startsWith("file:")) relativePath = UriImpl.parse(path).fsPath;
+        if (extensionPath && (relativePath === extensionPath || relativePath.startsWith(`${extensionPath}/`))) {
+          relativePath = relativePath.slice(extensionPath.length);
+        } else if (relativePath.startsWith("/")) {
+          throw new Error("Webview resources must be inside the extension package");
+        }
+        const segments = relativePath.split(/[\\/]+/).filter((segment) => segment && segment !== ".");
+        if (segments.some((segment) => segment === "..")) {
+          throw new Error("Webview resource path cannot escape the extension package");
+        }
+        return UriImpl.parse(
+          `https://gratux.extension/${encodeURIComponent(binding.extensionId)}/${segments.map(encodeURIComponent).join("/")}`,
+        );
+      },
     };
     const view: WebviewView = {
       viewId,
@@ -669,6 +692,7 @@ export function createExtensionApi(binding: HostBinding): {
 
   const fs: FileSystemApi = {
     readFile: (path) => post<string>("fs.readFile", { path }),
+    readFileBytes: async (path) => decodeBase64(await post<string>("fs.readFileBytes", { path })),
     readFileSync: (path) => sync<string>("fs.readFileSync", { path }) ?? "",
     writeFile: async (path, content) => {
       await post("fs.writeFile", { path, content });
@@ -1085,6 +1109,7 @@ export function createExtensionApi(binding: HostBinding): {
     getDeviceInfo: () => sync("android.deviceInfo"),
     pickDocument: (options) => post("android.pickDocument", options ?? {}),
     readDocument: (uri) => post<string>("android.readDocument", { uri }),
+    readDocumentBytes: async (uri) => decodeBase64(await post<string>("android.readDocumentBytes", { uri })),
     writeDocument: async (uri, content) =>
       (await post<{ ok: boolean }>("android.writeDocument", { uri, content })).ok,
     onDidChangeLifecycle: nativeEvent("android.lifecycle"),
@@ -1185,6 +1210,10 @@ export function createExtensionApi(binding: HostBinding): {
   // ----------------------------------------------------------- permissions
 
   let granted: string[] | undefined;
+  const onDidChangePermissions = nativeEvent<{ permission: string; granted: boolean }>("permissions.didChange");
+  onDidChangePermissions(() => {
+    granted = undefined;
+  });
   const permissions: PermissionsApi = {
     check(permission: string): boolean {
       try {
@@ -1211,7 +1240,11 @@ export function createExtensionApi(binding: HostBinding): {
         return [];
       }
     },
-    onDidChange: nativeEvent("permissions.didChange"),
+    async request(permission) {
+      const result = await post<{ granted: boolean }>("permissions.request", { permission });
+      return Boolean(result?.granted);
+    },
+    onDidChange: onDidChangePermissions,
   };
 
   const api: GratuxApi = {

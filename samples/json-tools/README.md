@@ -21,6 +21,6 @@ Format, minify and sort the JSON document that is open in the editor.
 ## Build
 
 ```bash
-cd sdk
+cd gratux-sdk
 npm run build:samples
 ```
