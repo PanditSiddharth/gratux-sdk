@@ -78,6 +78,9 @@ export interface CompletionItem {
   filterText?: string;
   sortText?: string;
   range?: RangeLike;
+  /** Absolute document offsets understood by the native editor. */
+  rangeStart?: number;
+  rangeEnd?: number;
   additionalTextEdits?: TextEdit[];
 }
 
