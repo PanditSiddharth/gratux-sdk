@@ -16,6 +16,7 @@ import type {
   CodeAction,
   CodeActionProvider,
   CommandsApi,
+  CompletionItem,
   CompletionItemProvider,
   CompletionList,
   ConfigApi,
@@ -29,11 +30,13 @@ import type {
   ExtensionContext,
   FileSystemApi,
   GratuxApi,
+  Hover,
   HoverProvider,
   InputBoxOptions,
   LanguagesApi,
   LanguageServerSpec,
   LanguageServerStatus,
+  Location,
   LspApi,
   MessageOptions,
   NetworkApi,
@@ -490,6 +493,14 @@ export function createExtensionApi(binding: HostBinding): {
       await post("window.showView", { viewId });
     },
 
+    async hideView(viewId: string): Promise<void> {
+      await post("window.hideView", { viewId });
+    },
+
+    async closeView(viewId: string): Promise<void> {
+      await post("window.closeView", { viewId });
+    },
+
     onDidChangeActiveWebviewView: nativeEvent<{ viewId: string } | undefined>("window.activeWebviewView"),
   };
 
@@ -807,6 +818,7 @@ export function createExtensionApi(binding: HostBinding): {
     if (!state.providers[type]) state.providers[type] = [];
     state.providers[type].push({ id, selector, provider, triggerCharacters });
     void post("languages.registerProvider", {
+      id,
       type,
       selector: selectorToJson(selector),
       triggerCharacters: triggerCharacters ?? [],
@@ -886,9 +898,20 @@ export function createExtensionApi(binding: HostBinding): {
         void post("lsp.unregisterServer", { id: spec.id });
       });
     },
+    install: (id) => post<{ ok: boolean }>("lsp.install", { id }).then((r) => Boolean(r?.ok)),
     start: (id) => post<{ ok: boolean }>("lsp.start", { id }).then((r) => Boolean(r?.ok)),
     stop: (id) => post<{ ok: boolean }>("lsp.stop", { id }).then((r) => Boolean(r?.ok)),
     status: () => post<LanguageServerStatus[]>("lsp.status"),
+    complete: (request) =>
+      post<CompletionItem[]>("lsp.complete", request as unknown as Json).then((r) => r ?? []),
+    hover: (request) =>
+      post<Hover | null>("lsp.hover", request as unknown as Json).then((r) =>
+        r && Object.keys(r).length ? r : undefined,
+      ),
+    definition: (request) =>
+      post<Location[]>("lsp.definition", request as unknown as Json).then((r) => r ?? []),
+    diagnostics: (request) =>
+      post<Diagnostic[]>("lsp.diagnostics", request as unknown as Json).then((r) => r ?? []),
     onDidChangeStatus: nativeEvent("lsp.statusChanged"),
   };
 

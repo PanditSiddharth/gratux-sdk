@@ -199,6 +199,10 @@ export interface WindowApi {
   registerWebviewViewProvider(viewId: string, provider: WebviewViewProvider): Disposable;
   /** Opens a contributed view (sidebar or panel) in the IDE. */
   showView(viewId: string): Promise<void>;
+  /** Hides a contributed view without closing it. */
+  hideView(viewId: string): Promise<void>;
+  /** Closes a contributed view and disposes its WebView. */
+  closeView(viewId: string): Promise<void>;
   readonly onDidChangeActiveWebviewView: Event<{ viewId: string } | undefined>;
 }
 
@@ -408,11 +412,34 @@ export interface LanguageServerStatus {
   running: boolean;
 }
 
+export interface LspRequest {
+  /** File extension or language id, e.g. "js" or "typescript". */
+  language: string;
+  /** LSP document URI, normally `document.uri.toString()`. */
+  uri: string;
+  /** Full document text. */
+  text: string;
+  /** Zero-based line. */
+  line: number;
+  /** Zero-based UTF-16 character offset. */
+  character: number;
+}
+
 export interface LspApi {
   registerServer(spec: LanguageServerSpec): Disposable;
+  /** Runs the server's installCommand and returns true on success. */
+  install(id: string): Promise<boolean>;
   start(id: string): Promise<boolean>;
   stop(id: string): Promise<boolean>;
   status(): Promise<LanguageServerStatus[]>;
+  /** Completion items from the language server for the document at the position. */
+  complete(request: LspRequest): Promise<CompletionItem[]>;
+  /** Hover text, or undefined when the server has nothing to show. */
+  hover(request: LspRequest): Promise<Hover | undefined>;
+  /** Definition locations. */
+  definition(request: LspRequest): Promise<Location[]>;
+  /** Diagnostics published by the server for the document. */
+  diagnostics(request: LspRequest): Promise<Diagnostic[]>;
   readonly onDidChangeStatus: Event<LanguageServerStatus[]>;
 }
 
