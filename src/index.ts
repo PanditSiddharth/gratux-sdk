@@ -14,6 +14,11 @@
 export * from "./api-types";
 export * from "./language-types";
 export * from "./manifest";
+export * from "./builtin-commands";
+export * from "./pro-types";
+export * from "./pro-auto-types";
+export * from "./pro-write-types";
+export * from "./pro-engine-types";
 export {
   EventEmitter,
   CancellationTokenSource,
@@ -50,6 +55,7 @@ import type {
   WindowApi,
   WorkspaceApi,
 } from "./api-types";
+import type { ProApi } from "./pro-types";
 
 function hostProvided<T>(name: string): T {
   const message =
@@ -83,3 +89,5 @@ export const android: AndroidApi = hostProvided<AndroidApi>("android");
 export const ai: AiApi = hostProvided<AiApi>("ai");
 export const env: EnvApi = hostProvided<EnvApi>("env");
 export const permissions: PermissionsApi = hostProvided<PermissionsApi>("permissions");
+/** Gratux Pro only. In the Play edition (Gratux) this is `undefined` on the injected API. */
+export const pro: ProApi = hostProvided<ProApi>("pro");

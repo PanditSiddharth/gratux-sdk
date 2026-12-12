@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.whatsapp-auto-reply",
+  "name": "WhatsApp Auto Reply",
+  "description": "Answers WhatsApp messages for you with a message of your choice, keyword rules, active hours and a per-contact cooldown. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": ["Productivity", "Utility"],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.0.0"
+  },
+  "permissions": [
+    "commands.register",
+    "ui.notifications",
+    "ui.statusbar",
+    "pro.notifications.read",
+    "pro.notifications.reply",
+    "pro.capture.hold"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "id": "whatsappAutoReply.toggle", "title": "WhatsApp Auto Reply: Turn on or off", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.setMessage", "title": "WhatsApp Auto Reply: Set message", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.addRule", "title": "WhatsApp Auto Reply: Add keyword rule", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.clearRules", "title": "WhatsApp Auto Reply: Remove all rules", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.setCooldown", "title": "WhatsApp Auto Reply: Set cooldown", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.setHours", "title": "WhatsApp Auto Reply: Set active hours", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.ignoreContact", "title": "WhatsApp Auto Reply: Never reply to a contact", "category": "WhatsApp" },
+      { "id": "whatsappAutoReply.showLog", "title": "WhatsApp Auto Reply: Show log", "category": "WhatsApp" }
+    ]
+  }
+}

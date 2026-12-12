@@ -41,6 +41,19 @@ const KNOWN_PERMISSIONS = new Set([
   "lsp.register",
 ]);
 
+// Gratux Pro only (sideloaded edition). Keep in sync with ProPermissions in ProCore.kt.
+const PRO_PERMISSIONS = [
+  "pro.android.permissions", "pro.sms.read", "pro.sms.send", "pro.sms.events",
+  "pro.calls.read", "pro.calls.place", "pro.contacts.read", "pro.contacts.write",
+  "pro.calendar", "pro.media.read", "pro.notifications.read", "pro.notifications.reply",
+  "pro.apps.install", "pro.apps.manage", "pro.device.info", "pro.access", "pro.system",
+  "pro.intent", "pro.shell", "pro.capture.camera", "pro.capture.microphone",
+  "pro.capture.screen", "pro.capture.hold", "pro.security.admin", "pro.security.vpn",
+  "pro.security.biometric", "pro.hardware", "pro.storage.picker", "pro.files.write",
+  "pro.files.share", "pro.engine.run", "pro.engine.manage",
+];
+for (const id of PRO_PERMISSIONS) KNOWN_PERMISSIONS.add(id);
+
 const ID = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)+$/;
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const SDK_RANGE = /^(\^|~|>=|<=|>|<)?\d+\.\d+\.\d+$|^\*$/;
@@ -75,6 +88,9 @@ if (!manifest.engines?.gratux) warnings.push("engines.gratux is missing; compati
 else if (!SDK_RANGE.test(manifest.engines.gratux)) warnings.push(`engines.gratux '${manifest.engines.gratux}' is not a simple range`);
 for (const permission of manifest.permissions ?? []) {
   if (!KNOWN_PERMISSIONS.has(permission)) errors.push(`unknown permission '${permission}'`);
+}
+if ((manifest.permissions ?? []).some((p) => String(p).startsWith("pro.")) && !manifest.engines?.["gratux-pro"]) {
+  warnings.push("uses pro.* permissions (Gratux Pro only): add engines['gratux-pro'], e.g. \"^1.0.0\"");
 }
 
 const type = manifest.type ?? "typescript";
