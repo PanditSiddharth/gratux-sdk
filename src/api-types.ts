@@ -177,7 +177,17 @@ export interface WebviewViewProvider {
   ): void | Promise<void>;
 }
 
+export interface ExtensionDetails {
+  /** Account or status lines; a row with a command is tappable. At most 20. */
+  rows?: { label: string; value: string; command?: string }[];
+  /** Buttons on the Installed card. At most 8. */
+  actions?: { title: string; command: string }[];
+}
+
 export interface WindowApi {
+  /** Shows this extension's own details on its Extensions > Installed card. Replaces earlier details. */
+  setExtensionDetails(details: ExtensionDetails): Promise<void>;
+  clearExtensionDetails(): Promise<void>;
   showInformationMessage(message: string, ...items: string[]): Promise<string | undefined>;
   showInformationMessage(message: string, options: MessageOptions, ...items: string[]): Promise<string | undefined>;
   showWarningMessage(message: string, ...items: string[]): Promise<string | undefined>;

@@ -92,7 +92,7 @@ interface DocumentChangeEvent {
   readonly contentChanges: { range: { start: { line: number; character: number }; end: { line: number; character: number } }; text: string }[];
 }
 
-export const SDK_VERSION = "1.0.0";
+export const SDK_VERSION = "2.0.0";
 
 type Json = Record<string, unknown>;
 
@@ -487,6 +487,14 @@ export function createExtensionApi(binding: HostBinding): {
         delete state.webviewViews[viewId];
         void post("window.unregisterWebviewViewProvider", { viewId });
       });
+    },
+
+    async setExtensionDetails(details): Promise<void> {
+      await post("window.setDetails", { rows: details.rows ?? [], actions: details.actions ?? [] });
+    },
+
+    async clearExtensionDetails(): Promise<void> {
+      await post("window.clearDetails");
     },
 
     async showView(viewId: string): Promise<void> {

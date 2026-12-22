@@ -19,6 +19,7 @@ export * from "./pro-types";
 export * from "./pro-auto-types";
 export * from "./pro-write-types";
 export * from "./pro-engine-types";
+export * from "./pro-ui-types";
 export {
   EventEmitter,
   CancellationTokenSource,

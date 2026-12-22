@@ -51,6 +51,7 @@ const PRO_PERMISSIONS = [
   "pro.capture.screen", "pro.capture.hold", "pro.security.admin", "pro.security.vpn",
   "pro.security.biometric", "pro.hardware", "pro.storage.picker", "pro.files.write",
   "pro.files.share", "pro.engine.run", "pro.engine.manage",
+  "pro.ui", "pro.ui.media",
 ];
 for (const id of PRO_PERMISSIONS) KNOWN_PERMISSIONS.add(id);
 

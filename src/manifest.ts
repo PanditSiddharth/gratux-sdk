@@ -87,6 +87,8 @@ export interface ViewContribution {
   title: string;
   location?: "sidebar" | "panel";
   icon?: string;
+  /** Floating panel size in dp. The user can still resize it. */
+  size?: { width?: number; height?: number; minWidth?: number; minHeight?: number };
 }
 
 export interface FileOpenerContribution {
