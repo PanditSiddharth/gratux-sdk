@@ -41,6 +41,7 @@ export { createExtensionApi } from "./runtime";
 
 import type {
   AiApi,
+  McpApi,
   AndroidApi,
   CommandsApi,
   ConfigApi,
@@ -88,6 +89,7 @@ export const storage: StorageApi = hostProvided<StorageApi>("storage");
 export const config: ConfigApi = hostProvided<ConfigApi>("config");
 export const android: AndroidApi = hostProvided<AndroidApi>("android");
 export const ai: AiApi = hostProvided<AiApi>("ai");
+export const mcp: McpApi = hostProvided<McpApi>("mcp");
 export const env: EnvApi = hostProvided<EnvApi>("env");
 export const permissions: PermissionsApi = hostProvided<PermissionsApi>("permissions");
 /** Gratux Pro only. In the Play edition (Gratux) this is `undefined` on the injected API. */

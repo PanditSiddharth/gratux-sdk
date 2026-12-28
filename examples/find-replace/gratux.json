@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "studic.find-replace",
+  "name": "Find & Replace Pro",
+  "description": "Search and replace in a file, a selection or the whole project, with regex, preview, undo and line tools.",
+  "version": "1.0.0",
+  "publisher": "studic",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "categories": ["Editing", "Productivity"],
+  "permissions": [
+    "editor.read",
+    "editor.write",
+    "workspace.read",
+    "filesystem.read",
+    "filesystem.write",
+    "ui.panel",
+    "ui.sidebar",
+    "ui.statusbar",
+    "commands.register"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "views": [
+      { "id": "findReplace", "title": "Find & Replace", "location": "panel", "size": { "width": 340, "height": 460 } }
+    ],
+    "commands": [
+      { "id": "findReplace.open", "title": "Find & Replace: Open", "category": "Edit" }
+    ]
+  }
+}

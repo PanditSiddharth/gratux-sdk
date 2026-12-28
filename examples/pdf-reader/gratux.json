@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "studic.pdf-reader",
+  "name": "PDF Reader",
+  "description": "Read PDF documents from the workspace or device inside Gratux, powered by PDF.js.",
+  "longDescription": "A complete offline PDF reader for the Gratux IDE. PDF.js is bundled with the extension, so documents render inside the editor with no external viewer.\n\n- **Read a tapped PDF** from the workspace explorer, or use `PDF: Read active file`.\n- **Open…** and `PDF: Open reader` choose a PDF directly with Android's document picker.\n- Page navigation, previous/next, direct page number, zoom in/out and fit-to-width.\n- Arrow keys and Page Up/Page Down navigate pages.\n- CMaps and the standard PDF fonts are bundled for non-Latin text and reliable rendering.\n- Workspace and Android document-provider PDFs stream with HTTP Range requests instead of being loaded into memory. Nothing is uploaded.",
+  "version": "1.0.7",
+  "publisher": "studic",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "categories": ["Documents", "Utility"],
+  "permissions": [
+    "editor.read",
+    "filesystem.read",
+    "android.documents",
+    "ui.panel",
+    "ui.sidebar",
+    "ui.notifications",
+    "commands.register"
+  ],
+  "activationEvents": [],
+  "contributes": {
+    "views": [
+      { "id": "pdfReader", "title": "PDF Reader", "location": "panel" }
+    ],
+    "commands": [
+      { "id": "pdfReader.openFile", "title": "PDF: Read file", "category": "PDF" },
+      { "id": "pdfReader.readActive", "title": "PDF: Read active file", "category": "PDF" },
+      { "id": "pdfReader.open", "title": "PDF: Open reader", "category": "PDF" },
+      { "id": "pdfReader.reload", "title": "PDF: Reload document", "category": "PDF" }
+    ],
+    "fileOpeners": [
+      { "title": "PDF Reader", "extensions": ["pdf"], "command": "pdfReader.openFile" }
+    ]
+  }
+}

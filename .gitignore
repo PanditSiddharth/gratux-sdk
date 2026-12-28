@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-test/
-samples/*/dist/
-samples/*/*.gxpkg
+examples/*/dist/
+pro-examples/*/dist/
+packages/
 .env

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-json",
+  "name": "JSON",
+  "description": "JSON language server with schema-aware completions and validation.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [
+          "json",
+          "jsonc"
+        ],
+        "aliases": [
+          "JSON"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "json",
+        "label": "JSON",
+        "languages": [
+          "json",
+          "jsonc"
+        ],
+        "languageId": "json",
+        "command": "vscode-json-language-server",
+        "args": [
+          "--stdio"
+        ],
+        "installCommand": "npm install -g vscode-langservers-extracted"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-json.installServer",
+        "title": "JSON: Install language server",
+        "category": "JSON"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

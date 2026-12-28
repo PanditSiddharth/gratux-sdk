@@ -87,8 +87,30 @@ export interface GratuxApi {
   readonly config: ConfigApi;
   readonly android: AndroidApi;
   readonly ai: AiApi;
+  /** Tools for AI apps connected to Gratux over MCP (Gratux 1.4.0+). */
+  readonly mcp: McpApi;
   readonly env: EnvApi;
   readonly permissions: PermissionsApi;
+}
+
+// --------------------------------------------------------------------- mcp
+
+export interface McpTool {
+  /** 1-48 letters, digits, `_` or `-`. AI apps see it as `ext_<name>`. */
+  name: string;
+  description: string;
+  /** JSON Schema of the arguments. Defaults to any object. */
+  inputSchema?: Record<string, unknown>;
+}
+
+export interface McpApi {
+  /**
+   * Needs the `mcp.tools` permission. Register in `activate()` and use the
+   * `onStartupFinished` activation event, so the tool is listed when an AI connects.
+   * The user approves every call unless "Auto-approve MCP actions" is on.
+   * A call has 60 seconds to answer.
+   */
+  registerTool(tool: McpTool, handler: (args: Record<string, unknown>) => unknown): Disposable;
 }
 
 // ---------------------------------------------------------------- commands

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.screen-explainer",
+  "name": "AI Screen Explainer",
+  "description": "Tap the button, open any app within 5 seconds, then come back. AI explains that screen. Do not use on banking or password screens. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.access",
+    "ai.request",
+    "pro.android.permissions"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "screenExplainer.open",
+        "title": "AI Screen Explainer: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

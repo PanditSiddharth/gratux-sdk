@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "studic.ssh-remote",
+  "name": "SSH Remote",
+  "description": "Work on a remote machine over SSH: synced workspace, remote terminal, run commands and preview remote web servers inside Gratux.",
+  "longDescription": "Open a folder from any SSH server as a Gratux workspace.\n\n- **Connect** once (`SSH: Connect to host…`); the folder is mirrored into a local workspace so the file explorer, editor, search and git view work natively.\n- **Live two-way sync** over rsync + SSH: saves, new files, renames and deletes are pushed immediately; remote changes are pulled periodically.\n- **Remote terminal** that starts inside the remote project folder.\n- **Run on remote**: run the active file or any command on the server.\n- **Preview remote ports**: forwards a remote port (for example a dev server on :3000) and opens it in the Gratux preview.\n- Key based login with one-time key setup, a persistent multiplexed SSH connection and configurable excludes.\n\nRequires `openssh` and `rsync` in the Gratux prefix (`sid install openssh rsync`).",
+  "version": "0.1.1",
+  "publisher": "studic",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "categories": ["Remote", "Terminal"],
+  "permissions": [
+    "terminal.execute",
+    "terminal.read",
+    "filesystem.read",
+    "workspace.read",
+    "editor.read",
+    "ui.notifications",
+    "ui.statusbar",
+    "commands.register"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "id": "sshRemote.connect", "title": "SSH: Connect to host…", "category": "SSH" },
+      { "id": "sshRemote.menu", "title": "SSH: Menu", "category": "SSH" },
+      { "id": "sshRemote.terminal", "title": "SSH: Open remote terminal", "category": "SSH" },
+      { "id": "sshRemote.runCommand", "title": "SSH: Run command on remote…", "category": "SSH" },
+      { "id": "sshRemote.runFile", "title": "SSH: Run active file on remote", "category": "SSH" },
+      { "id": "sshRemote.forwardPort", "title": "SSH: Preview remote port…", "category": "SSH" },
+      { "id": "sshRemote.cancelForwards", "title": "SSH: Stop port forwards", "category": "SSH" },
+      { "id": "sshRemote.pull", "title": "SSH: Sync now", "category": "SSH" },
+      { "id": "sshRemote.pullMirror", "title": "SSH: Pull exact mirror (delete extra local files)", "category": "SSH" },
+      { "id": "sshRemote.log", "title": "SSH: Show log", "category": "SSH" },
+      { "id": "sshRemote.disconnect", "title": "SSH: Disconnect", "category": "SSH" }
+    ],
+    "configuration": {
+      "title": "SSH Remote",
+      "properties": {
+        "sshRemote.exclude": {
+          "type": "array",
+          "default": [".git/", "node_modules/", "__pycache__/", ".venv/", "venv/", ".next/", "target/", "*.pyc", ".DS_Store"],
+          "description": "rsync exclude patterns that are never synced in either direction."
+        },
+        "sshRemote.pollSeconds": {
+          "type": "number",
+          "default": 20,
+          "description": "How often remote changes are pulled (seconds). 0 turns automatic pulling off."
+        },
+        "sshRemote.maxFileSize": {
+          "type": "string",
+          "default": "50m",
+          "description": "Files bigger than this are skipped (rsync --max-size syntax, e.g. 10m, 1g)."
+        },
+        "sshRemote.autoPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Push local saves, new files, renames and deletes to the server automatically."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-javascript",
+  "name": "JavaScript and TypeScript",
+  "description": "TypeScript language server, file recognition, and common JS/TS snippets.",
+  "version": "1.0.4",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "categories": ["Programming Languages"],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "languages": [
+      { "id": "javascript", "extensions": ["js", "jsx", "mjs", "cjs"], "aliases": ["JavaScript"] },
+      { "id": "typescript", "extensions": ["ts", "tsx"], "aliases": ["TypeScript"] }
+    ],
+    "languageServers": [
+      {
+        "id": "typescript",
+        "label": "JavaScript / TypeScript",
+        "languages": ["js", "jsx", "ts", "tsx", "mjs", "cjs"],
+        "languageId": "typescript",
+        "command": "typescript-language-server",
+        "args": ["--stdio"],
+        "installCommand": "npm install -g typescript@5.9.3 typescript-language-server@6.1.0"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-javascript.installServer",
+        "title": "JavaScript: Install language server",
+        "category": "JavaScript"
+      }
+    ],
+    "snippets": [
+      { "language": "js", "prefix": "log", "body": "console.log(${1:value});" },
+      { "language": "js", "prefix": "fn", "body": "function ${1:name}(${2:args}) {\n  ${0}\n}" },
+      { "language": "js", "prefix": "arrow", "body": "const ${1:name} = (${2:args}) => ${0};" },
+      { "language": "ts", "prefix": "iface", "body": "interface ${1:Name} {\n  ${0}\n}" }
+    ]
+  }
+}

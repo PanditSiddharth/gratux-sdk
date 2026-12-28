@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.missed-call-sms",
+  "name": "Missed Call SMS",
+  "description": "Sends an SMS to a mobile number whose call you missed. Once per number per hour. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.calls.read",
+    "pro.sms.send",
+    "pro.android.permissions",
+    "pro.capture.hold"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "missedCallSms.open",
+        "title": "Missed Call SMS: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

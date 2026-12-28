@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-css",
+  "name": "CSS, SCSS, and Less",
+  "description": "CSS language server for CSS, SCSS, and Less files.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "css",
+        "extensions": [
+          "css"
+        ],
+        "aliases": [
+          "CSS"
+        ]
+      },
+      {
+        "id": "scss",
+        "extensions": [
+          "scss"
+        ],
+        "aliases": [
+          "SCSS"
+        ]
+      },
+      {
+        "id": "less",
+        "extensions": [
+          "less"
+        ],
+        "aliases": [
+          "Less"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "css",
+        "label": "CSS / SCSS",
+        "languages": [
+          "css",
+          "scss",
+          "less"
+        ],
+        "languageId": "css",
+        "command": "vscode-css-language-server",
+        "args": [
+          "--stdio"
+        ],
+        "installCommand": "npm install -g vscode-langservers-extracted"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "css",
+        "prefix": "flex",
+        "body": "display: flex;\nalign-items: center;\njustify-content: center;"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-css.installServer",
+        "title": "CSS, SCSS, and Less: Install language server",
+        "category": "CSS, SCSS, and Less"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

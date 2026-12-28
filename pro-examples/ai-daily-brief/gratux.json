@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.ai-daily-brief",
+  "name": "AI Daily Brief",
+  "description": "AI summarises recent missed calls and SMS. OTP messages are not sent to AI. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.calls.read",
+    "pro.sms.read",
+    "ai.request",
+    "pro.android.permissions"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "aiDailyBrief.open",
+        "title": "AI Daily Brief: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

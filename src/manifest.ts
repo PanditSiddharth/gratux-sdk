@@ -36,6 +36,7 @@ export const PERMISSIONS = {
   configWrite: "config.write",
   storageSecret: "storage.secret",
   commandsRegister: "commands.register",
+  mcpTools: "mcp.tools",
   languagesRegister: "languages.register",
   lspRegister: "lsp.register",
 } as const;
@@ -133,9 +134,21 @@ export interface SnippetContribution {
   body: string;
 }
 
+/** Theme colours, each written as `#rrggbb`. */
+export interface ThemeColors {
+  /** Editor, terminal and app background. A bright value makes Gratux treat the theme as light. */
+  background: string;
+  /** Main text colour. */
+  foreground: string;
+  /** Line number bar and secondary surfaces. */
+  gutter: string;
+  /** Current line highlight in the editor. */
+  accent: string;
+}
+
 export interface ThemeContribution {
   name: string;
-  colors: Record<string, string>;
+  colors: Partial<ThemeColors>;
 }
 
 export interface Contributions {

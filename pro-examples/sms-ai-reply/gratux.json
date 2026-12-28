@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.sms-ai-reply",
+  "name": "SMS AI Reply",
+  "description": "AI answers SMS from mobile numbers as your prompt says. OTP messages are skipped. Once per number per 10 minutes. SMS charges apply. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.sms.read",
+    "pro.sms.send",
+    "ai.request",
+    "pro.android.permissions",
+    "pro.capture.hold"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "smsAiReply.open",
+        "title": "SMS AI Reply: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-cpp",
+  "name": "C and C++",
+  "description": "clangd language server and starter snippets for C and C++.",
+  "version": "1.0.2",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "c",
+        "extensions": [
+          "c",
+          "h"
+        ],
+        "aliases": [
+          "C"
+        ]
+      },
+      {
+        "id": "cpp",
+        "extensions": [
+          "cc",
+          "cpp",
+          "cxx",
+          "hpp"
+        ],
+        "aliases": [
+          "C++"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "clangd",
+        "label": "C / C++ (clangd)",
+        "languages": [
+          "c",
+          "cc",
+          "cpp",
+          "cxx",
+          "h",
+          "hpp"
+        ],
+        "languageId": "cpp",
+        "command": "clangd",
+        "args": [
+          "--background-index=false"
+        ],
+        "installCommand": "sid install clang"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "c",
+        "prefix": "main",
+        "body": "int main(int argc, char **argv) {\n  ${0}\n  return 0;\n}"
+      },
+      {
+        "language": "cpp",
+        "prefix": "inc",
+        "body": "#include <${1:header}>"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-cpp.installServer",
+        "title": "C and C++: Install language server",
+        "category": "C and C++"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

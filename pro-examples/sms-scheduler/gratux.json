@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.sms-scheduler",
+  "name": "SMS Scheduler",
+  "description": "Sends one SMS at the time you set (24 hour HH:MM), then forgets the time. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.sms.send",
+    "pro.android.permissions",
+    "pro.capture.hold"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "smsScheduler.open",
+        "title": "SMS Scheduler: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

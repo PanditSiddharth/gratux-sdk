@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.themes",
+  "name": "Gratux Themes",
+  "description": "Dark and light colour themes, and your own custom themes.",
+  "version": "1.2.0",
+  "publisher": "gratux-samples",
+  "categories": ["Themes"],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "permissions": ["commands.register", "ui.notifications"],
+  "activationEvents": [
+    "onCommand:themes.choose",
+    "onCommand:themes.create",
+    "onCommand:themes.delete",
+    "onCommand:themes.reset"
+  ],
+  "contributes": {
+    "commands": [
+      { "id": "themes.choose", "title": "Themes: Choose theme", "category": "Themes" },
+      { "id": "themes.create", "title": "Themes: Create custom theme", "category": "Themes" },
+      { "id": "themes.delete", "title": "Themes: Delete custom theme", "category": "Themes" },
+      { "id": "themes.reset", "title": "Themes: Back to default", "category": "Themes" }
+    ]
+  }
+}

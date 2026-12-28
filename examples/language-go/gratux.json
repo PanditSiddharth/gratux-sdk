@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-go",
+  "name": "Go",
+  "description": "gopls language server and starter snippets for Go files.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "go",
+        "extensions": [
+          "go"
+        ],
+        "aliases": [
+          "Go"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "go",
+        "label": "Go (gopls)",
+        "languages": [
+          "go"
+        ],
+        "languageId": "go",
+        "command": "gopls",
+        "args": [
+          "serve"
+        ],
+        "installCommand": "sid install gopls"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "go",
+        "prefix": "main",
+        "body": "package main\n\nfunc main() {\n  ${0}\n}"
+      },
+      {
+        "language": "go",
+        "prefix": "func",
+        "body": "func ${1:name}(${2:args}) {\n  ${0}\n}"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-go.installServer",
+        "title": "Go: Install language server",
+        "category": "Go"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

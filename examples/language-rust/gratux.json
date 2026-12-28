@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-rust",
+  "name": "Rust",
+  "description": "rust-analyzer language server and starter snippets for Rust.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rust",
+        "extensions": [
+          "rs"
+        ],
+        "aliases": [
+          "Rust"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "rust",
+        "label": "Rust (rust-analyzer)",
+        "languages": [
+          "rs"
+        ],
+        "languageId": "rust",
+        "command": "rust-analyzer",
+        "args": [],
+        "installCommand": "sid install rust-analyzer"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rs",
+        "prefix": "main",
+        "body": "fn main() {\n    ${0}\n}"
+      },
+      {
+        "language": "rs",
+        "prefix": "struct",
+        "body": "struct ${1:Name} {\n    ${0}\n}"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-rust.installServer",
+        "title": "Rust: Install language server",
+        "category": "Rust"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

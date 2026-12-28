@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.whatsapp-send",
+  "name": "WhatsApp Send",
+  "description": "Sends one WhatsApp message to a number you type, now or after 10 seconds. Gratux Pro only.",
+  "version": "1.1.0",
+  "publisher": "gratux-pro",
+  "categories": ["Productivity"],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0", "gratux-pro": "^1.1.0" },
+  "permissions": ["commands.register", "pro.ui", "pro.intent", "pro.access"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [{ "id": "whatsappSend.open", "title": "WhatsApp Send: Open", "category": "WhatsApp" }]
+  }
+}

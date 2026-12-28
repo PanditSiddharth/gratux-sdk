@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-python",
+  "name": "Python",
+  "description": "Pyright language server, Python file recognition, and common snippets.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "python",
+        "extensions": [
+          "py",
+          "pyw"
+        ],
+        "aliases": [
+          "Python"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "pyright",
+        "label": "Python (Pyright)",
+        "languages": [
+          "py",
+          "pyw"
+        ],
+        "languageId": "python",
+        "command": "pyright-langserver",
+        "args": [
+          "--stdio"
+        ],
+        "installCommand": "npm install -g pyright"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "py",
+        "prefix": "def",
+        "body": "def ${1:name}(${2:args}):\n    ${0}"
+      },
+      {
+        "language": "py",
+        "prefix": "class",
+        "body": "class ${1:Name}:\n    ${0}"
+      },
+      {
+        "language": "py",
+        "prefix": "main",
+        "body": "if __name__ == \"__main__\":\n    ${0}"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-python.installServer",
+        "title": "Python: Install language server",
+        "category": "Python"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

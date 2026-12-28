@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-lua",
+  "name": "Lua",
+  "description": "lua-language-server with a function starter snippet.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lua",
+        "extensions": [
+          "lua"
+        ],
+        "aliases": [
+          "Lua"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "lua",
+        "label": "Lua",
+        "languages": [
+          "lua"
+        ],
+        "languageId": "lua",
+        "command": "lua-language-server",
+        "args": [],
+        "installCommand": "sid install lua-language-server"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "lua",
+        "prefix": "fn",
+        "body": "function ${1:name}(${2:args})\n  ${0}\nend"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-lua.installServer",
+        "title": "Lua: Install language server",
+        "category": "Lua"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

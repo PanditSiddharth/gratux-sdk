@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-shell",
+  "name": "Shell Script",
+  "description": "bash-language-server with common shell function and conditional snippets.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "shellscript",
+        "extensions": [
+          "sh",
+          "bash",
+          "zsh"
+        ],
+        "aliases": [
+          "Shell Script"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "shell",
+        "label": "Shell (bash-language-server)",
+        "languages": [
+          "sh",
+          "bash",
+          "zsh"
+        ],
+        "languageId": "shellscript",
+        "command": "bash-language-server",
+        "args": [
+          "start"
+        ],
+        "installCommand": "npm install -g bash-language-server"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "sh",
+        "prefix": "fn",
+        "body": "${1:name}() {\n  ${0}\n}"
+      },
+      {
+        "language": "sh",
+        "prefix": "if",
+        "body": "if [ ${1:condition} ]; then\n  ${0}\nfi"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-shell.installServer",
+        "title": "Shell Script: Install language server",
+        "category": "Shell Script"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

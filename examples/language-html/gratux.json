@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-html",
+  "name": "HTML",
+  "description": "HTML language server with tag completions and an HTML document snippet.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "html",
+        "extensions": [
+          "html",
+          "htm"
+        ],
+        "aliases": [
+          "HTML"
+        ]
+      },
+      {
+        "id": "xml",
+        "extensions": [
+          "xml"
+        ],
+        "aliases": [
+          "XML"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "html",
+        "label": "HTML",
+        "languages": [
+          "html",
+          "htm",
+          "xml"
+        ],
+        "languageId": "html",
+        "command": "vscode-html-language-server",
+        "args": [
+          "--stdio"
+        ],
+        "installCommand": "npm install -g vscode-langservers-extracted"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "html",
+        "prefix": "html",
+        "body": "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>${1:title}</title>\n</head>\n<body>\n  ${0}\n</body>\n</html>"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-html.installServer",
+        "title": "HTML: Install language server",
+        "category": "HTML"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

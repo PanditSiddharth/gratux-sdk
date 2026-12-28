@@ -38,6 +38,7 @@ import type {
   LanguageServerStatus,
   Location,
   LspApi,
+  McpApi,
   MessageOptions,
   NetworkApi,
   NetworkRequest,
@@ -92,7 +93,7 @@ interface DocumentChangeEvent {
   readonly contentChanges: { range: { start: { line: number; character: number }; end: { line: number; character: number } }; text: string }[];
 }
 
-export const SDK_VERSION = "2.0.0";
+export const SDK_VERSION = "2.2.0";
 
 type Json = Record<string, unknown>;
 
@@ -1197,6 +1198,21 @@ export function createExtensionApi(binding: HostBinding): {
     onDidRegisterProvider: nativeEvent("ai.providerRegistered"),
   };
 
+  // ------------------------------------------------------------------ mcp
+
+  const mcp: McpApi = {
+    registerTool(tool, handler) {
+      // Kotlin runs the handler through the command channel under this id.
+      const command = `mcp:${binding.extensionId}:ext_${tool.name}`;
+      state.commands[command] = handler as (...a: unknown[]) => unknown;
+      void post("mcp.registerTool", { ...tool } as unknown as Json);
+      return disposable(() => {
+        delete state.commands[command];
+        void post("mcp.unregisterTool", { name: tool.name });
+      });
+    },
+  };
+
   // ------------------------------------------------------------------ env
 
   let cachedEnv: (EnvApi & Json) | undefined;
@@ -1293,6 +1309,7 @@ export function createExtensionApi(binding: HostBinding): {
     config,
     android,
     ai,
+    mcp,
     env,
     permissions,
   };

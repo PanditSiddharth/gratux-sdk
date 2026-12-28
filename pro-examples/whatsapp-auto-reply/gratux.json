@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.whatsapp-auto-reply",
+  "name": "WhatsApp Auto Reply",
+  "description": "Answers WhatsApp messages with your own reply, keyword rules, active hours and a per-contact gap, all from a native screen. Gratux Pro only.",
+  "version": "2.6.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity",
+    "Utility"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "ui.notifications",
+    "pro.ui",
+    "pro.android.permissions",
+    "pro.notifications.read",
+    "pro.notifications.reply",
+    "pro.capture.hold",
+    "ai.request"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "whatsappAutoReply.open",
+        "title": "WhatsApp Auto Reply: Open",
+        "category": "WhatsApp"
+      },
+      {
+        "id": "whatsappAutoReply.toggle",
+        "title": "WhatsApp Auto Reply: Turn on or off",
+        "category": "WhatsApp"
+      }
+    ]
+  }
+}

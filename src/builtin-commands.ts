@@ -12,6 +12,7 @@ export type BuiltinCommandId =
   | "gratux.openFile" // (arg) absolute path
   | "gratux.toggleExplorer"
   | "gratux.setFontSize" // (arg) editor font size, 8-32
+  | "gratux.setTheme" // (arg) ThemeContribution (see ThemeColors); no arg = default
   // terminal and preview
   | "gratux.newTerminal"
   | "gratux.toggleTerminal"

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-samples.word-count",
+  "name": "Word Count",
+  "description": "Live word, line and character count on a floating bubble.",
+  "version": "1.2.0",
+  "publisher": "gratux-samples",
+  "categories": ["Editing", "Productivity"],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "permissions": ["editor.read", "ui.statusbar"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {}
+}

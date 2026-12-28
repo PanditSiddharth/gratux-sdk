@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.find-my-phone",
+  "name": "Find My Phone",
+  "description": "Send your secret word by SMS to this phone: it vibrates and blinks the torch. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.sms.read",
+    "pro.system",
+    "pro.android.permissions",
+    "pro.capture.hold"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "findMyPhone.open",
+        "title": "Find My Phone: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

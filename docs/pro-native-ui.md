@@ -14,7 +14,7 @@ const home = ui.screen({
 await home.show();
 ```
 
-Full working example: `pro-samples/native-video-player` (screen, Media3 video, file picker, CameraX, camera permission).
+Full working example: `pro-examples/whatsapp-auto-reply` (a native screen, permissions and notification replies).
 
 ## Manifest
 
@@ -121,7 +121,7 @@ Files: `probuilder/overlay/.../ui/{ProNativeUi,ProNativeUiHost,ProUiValidator}.k
 node --test "probuilder/tests/*.test.mjs"    # JS runtime
 ./probuilder/probuilder.sh verify            # patch anchors
 ./probuilder/probuilder.sh build             # Pro APK (adds Media3 + CameraX, Pro only)
-cd gratux-sdk && npm test && npm run typecheck:samples
+cd gratux-sdk && npm test && npm run typecheck:examples
 ```
 
 ## Limits

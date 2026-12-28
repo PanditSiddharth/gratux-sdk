@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux.language-yaml",
+  "name": "YAML",
+  "description": "YAML language server with schema validation and completions.",
+  "version": "1.0.1",
+  "publisher": "gratux",
+  "license": "MIT",
+  "type": "typescript",
+  "engines": {
+    "gratux": "^1.0.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "permissions": [
+    "lsp.register",
+    "languages.register",
+    "editor.decorations",
+    "commands.register",
+    "ui.notifications"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "yaml",
+        "extensions": [
+          "yaml",
+          "yml"
+        ],
+        "aliases": [
+          "YAML"
+        ]
+      }
+    ],
+    "languageServers": [
+      {
+        "id": "yaml",
+        "label": "YAML",
+        "languages": [
+          "yaml",
+          "yml"
+        ],
+        "languageId": "yaml",
+        "command": "yaml-language-server",
+        "args": [
+          "--stdio"
+        ],
+        "installCommand": "npm install -g yaml-language-server"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gratux.language-yaml.installServer",
+        "title": "YAML: Install language server",
+        "category": "YAML"
+      }
+    ]
+  },
+  "main": "dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

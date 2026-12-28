@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.sms-alert",
+  "name": "Important SMS Alert",
+  "description": "Vibrates strongly when an SMS contains one of your words. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.sms.read",
+    "pro.system",
+    "pro.android.permissions",
+    "pro.capture.hold"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "smsAlert.open",
+        "title": "Important SMS Alert: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.sleep-mode",
+  "name": "Sleep Mode",
+  "description": "Turns Do Not Disturb on and off at your times (24 hour HH:MM). Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": {
+    "gratux": "^1.0.0",
+    "gratux-pro": "^1.1.0"
+  },
+  "permissions": [
+    "commands.register",
+    "pro.ui",
+    "pro.system",
+    "pro.android.permissions",
+    "pro.capture.hold"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sleepMode.open",
+        "title": "Sleep Mode: Open",
+        "category": "Pro"
+      }
+    ]
+  }
+}

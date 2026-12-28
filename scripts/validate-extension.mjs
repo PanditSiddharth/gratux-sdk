@@ -37,6 +37,7 @@ const KNOWN_PERMISSIONS = new Set([
   "config.write",
   "storage.secret",
   "commands.register",
+  "mcp.tools",
   "languages.register",
   "lsp.register",
 ]);

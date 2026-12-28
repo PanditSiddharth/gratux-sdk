@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "studic.mp4-player",
+  "name": "MP4 Player",
+  "description": "Play MP4 and other video files from the workspace or device directly inside Gratux.",
+  "longDescription": "A real video player panel for the Gratux IDE. Tap a video in the workspace explorer or choose one from Android's document picker.\n\n- **Play the active file** (`MP4: Play active file`) when a video document is open.\n- **Open a video** (`MP4: Open player`) to select a file from Android storage.\n- Uses the native HTML5 video element with fullscreen, seek, volume and playback-speed controls.\n- Workspace and Android document-provider videos stream with HTTP Range requests, so playback and seeking do not load the entire file into memory.\n- Video data stays on the device.\n\nSensitive permissions are requested when their feature is first used.",
+  "version": "1.0.8",
+  "publisher": "studic",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "categories": ["Media", "Utility"],
+  "permissions": [
+    "editor.read",
+    "filesystem.read",
+    "android.documents",
+    "ui.panel",
+    "ui.sidebar",
+    "ui.notifications",
+    "commands.register"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "views": [
+      { "id": "mp4Player", "title": "Video Player", "location": "panel" }
+    ],
+    "commands": [
+      { "id": "mp4Player.openFile", "title": "MP4: Play file", "category": "Video" },
+      { "id": "mp4Player.playActive", "title": "MP4: Play active file", "category": "Video" },
+      { "id": "mp4Player.open", "title": "MP4: Open player", "category": "Video" }
+    ],
+    "fileOpeners": [
+      {
+        "title": "MP4 Player",
+        "extensions": ["mp4", "m4v", "webm", "ogv", "mov", "3gp", "mkv"],
+        "command": "mp4Player.openFile"
+      }
+    ]
+  }
+}

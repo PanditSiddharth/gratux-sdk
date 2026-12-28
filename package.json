@@ -1,6 +1,6 @@
 {
   "name": "@gratux/sdk",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "TypeScript-first SDK for building Gratux & Gratux Pro Native extensions",
   "license": "MIT",
   "keywords": [
@@ -32,20 +32,23 @@
   "files": [
     "dist",
     "README.md",
-    "templates"
+    "templates",
+    "scripts/build-extension.mjs",
+    "scripts/validate-extension.mjs",
+    "scripts/lib/zip.mjs"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:host": "npm run build && node scripts/build-host-asset.mjs",
-    "build:assets": "npm run build && node scripts/build-host-asset.mjs && node scripts/build-samples.mjs",
+    "build:assets": "npm run build:host",
     "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
     "validate": "node scripts/validate-extension.mjs",
-    "build:samples": "node scripts/build-samples.mjs",
-    "typecheck:samples": "tsc -p tsconfig.samples.json"
+    "build:examples": "node scripts/build-examples.mjs",
+    "typecheck:examples": "tsc -p tsconfig.examples.json"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
-    "esbuild": "^0.24.0",
+    "pdfjs-dist": "^3.11.174",
     "typescript": "^5.6.3"
   },
   "engines": {
@@ -54,5 +57,11 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PanditSiddharth/gratux-sdk.git"
+  },
+  "bin": {
+    "gratux-build": "scripts/build-extension.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.24.0"
   }
 }

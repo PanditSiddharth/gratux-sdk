@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gratux-pro.phone-agent",
+  "name": "Phone Agent",
+  "description": "Tell the AI a task; it opens apps, taps and fills fields using Accessibility. Asks before risky actions. Gratux Pro only.",
+  "version": "1.0.0",
+  "publisher": "gratux-pro",
+  "categories": ["Productivity"],
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0", "gratux-pro": "^1.1.0" },
+  "permissions": ["commands.register", "pro.ui", "pro.access", "pro.apps.manage", "pro.intent", "ai.request"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [{ "id": "phoneAgent.open", "title": "Phone Agent: Open", "category": "Agent" }]
+  }
+}

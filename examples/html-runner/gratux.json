@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "studic.html-runner",
+  "name": "HTML Runner",
+  "description": "Run HTML, CSS and JavaScript from the workspace in a sandboxed preview inside Gratux.",
+  "longDescription": "A live HTML preview for the Gratux editor. Tap an `.html`/`.htm` file in the workspace explorer or pick one from the device, and the extension renders it in a sandboxed panel inside the IDE.\n\n- **Run the active file** from the command palette (`HTML: Run active file`).\n- **Pick any HTML file** from the workspace (`HTML: Open preview`).\n- **Local assets are inlined**: relative images, stylesheets, scripts, fonts and CSS `url(...)` references are read through the SDK and embedded as data URLs, so a normal static site works without a server. Remote `https://` assets load when the `network.request` permission is granted.\n- **Sandboxed**: the page runs in an iframe with `allow-scripts` but without `allow-same-origin`; it cannot reach the extension bridge or the IDE.\n- A **Reload** button re-reads the file and its assets without leaving the panel.\n\nThe preview is intentionally read-only. Relative ES-module imports and server-side code are not executed; use the Quick Runner terminal extension for Node/Python.",
+  "version": "1.0.3",
+  "publisher": "studic",
+  "license": "MIT",
+  "type": "typescript",
+  "main": "dist/extension.js",
+  "engines": { "gratux": "^1.0.0" },
+  "categories": ["Web", "Preview"],
+  "permissions": [
+    "editor.read",
+    "workspace.read",
+    "filesystem.read",
+    "ui.panel",
+    "ui.sidebar",
+    "ui.notifications",
+    "commands.register",
+    "network.request",
+    "android.documents"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "views": [
+      { "id": "htmlRunner", "title": "HTML Preview", "location": "panel" }
+    ],
+    "commands": [
+      { "id": "htmlRunner.openFile", "title": "HTML: Run file", "category": "HTML" },
+      { "id": "htmlRunner.runActive", "title": "HTML: Run active file", "category": "HTML" },
+      { "id": "htmlRunner.pick", "title": "HTML: Open preview", "category": "HTML" },
+      { "id": "htmlRunner.reload", "title": "HTML: Reload preview", "category": "HTML" }
+    ],
+    "fileOpeners": [
+      { "title": "HTML Runner", "extensions": ["html", "htm"], "command": "htmlRunner.openFile" }
+    ]
+  }
+}
