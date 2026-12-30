@@ -8,6 +8,7 @@ An extension is just two files in a zip (`.gxpkg`):
 | File | What it is |
 | --- | --- |
 | `gratux.json` | the manifest: name, id and the permissions you need |
+| `icon.png` | 96×96 picture, at most 32 KB; name it in `"icon"` |
 | `dist/extension.js` | your code, bundled into one file |
 
 ## Your first extension

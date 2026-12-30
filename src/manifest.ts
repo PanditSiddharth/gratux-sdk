@@ -151,12 +151,23 @@ export interface ThemeContribution {
   colors: Partial<ThemeColors>;
 }
 
+export interface WorkbenchContribution {
+  type: "android";
+  title?: string;
+  /** Script inside the package. The app calls it with `build <project> <task>` and `install-apk <dir>`. */
+  script: string;
+  /** Command that opens the extension's own tools screen. */
+  toolsCommand?: string;
+}
+
 export interface Contributions {
   commands?: CommandContribution[];
   keybindings?: KeybindingContribution[];
   menus?: MenuContribution[];
   views?: ViewContribution[];
   fileOpeners?: FileOpenerContribution[];
+  /** IDE modes of the app backed by a script of this extension. */
+  workbench?: WorkbenchContribution[];
   languages?: LanguageContribution[];
   languageServers?: LanguageServerContribution[];
   configuration?: ConfigurationSchema;
@@ -181,6 +192,10 @@ export interface GratuxManifest {
   contributes?: Contributions;
   platform?: { os?: string[]; arch?: string[] };
   repository?: string;
+  /**
+   * The extension's picture: the path of a PNG, WebP or JPG inside the package (96×96, at most 32 KB),
+   * for example "icon.png". Shown in the marketplace, the installed list and the quick bar.
+   */
   icon?: string;
 }
 
