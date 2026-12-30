@@ -166,6 +166,27 @@ export interface InputBoxOptions {
   validateInput?: (value: string) => string | undefined | null | Promise<string | undefined | null>;
 }
 
+export interface FormField {
+  /** Key of this value in the result. */
+  id: string;
+  label: string;
+  /** Default "text". */
+  type?: "text" | "password" | "select" | "checkbox";
+  value?: string | boolean;
+  placeHolder?: string;
+  /** Choices for "select". */
+  options?: string[];
+  /** A text or password field that must not be blank. */
+  required?: boolean;
+}
+
+export interface FormOptions {
+  title: string;
+  message?: string;
+  fields: FormField[];
+  submitLabel?: string;
+}
+
 export interface WebviewOptions {
   enableScripts?: boolean;
   retainContextWhenHidden?: boolean;
@@ -219,6 +240,8 @@ export interface WindowApi {
   showQuickPick(items: readonly QuickPickItem[], options?: QuickPickOptions): Promise<QuickPickItem | undefined>;
   showQuickPick(items: readonly string[], options?: QuickPickOptions): Promise<string | undefined>;
   showInputBox(options?: InputBoxOptions): Promise<string | undefined>;
+  /** A native dialog with several fields. Resolves with undefined when cancelled. */
+  showForm(options: FormOptions): Promise<Record<string, string | boolean> | undefined>;
   showCustomDialog(options: {
     title: string;
     message?: string;

@@ -349,6 +349,14 @@ export function createExtensionApi(binding: HostBinding): {
         password: options?.password ?? false,
       }).then((result) => result?.value),
 
+    showForm: (options) =>
+      post<{ values?: Record<string, string | boolean> | null }>("window.showForm", {
+        title: options.title,
+        message: options.message ?? "",
+        submitLabel: options.submitLabel ?? "OK",
+        fields: options.fields,
+      }).then((result) => result?.values ?? undefined),
+
     showCustomDialog: (options) =>
       post<{ index: number }>("window.showDialog", {
         title: options.title,
