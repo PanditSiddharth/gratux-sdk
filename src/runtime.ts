@@ -93,7 +93,7 @@ interface DocumentChangeEvent {
   readonly contentChanges: { range: { start: { line: number; character: number }; end: { line: number; character: number } }; text: string }[];
 }
 
-export const SDK_VERSION = "2.2.0";
+export const SDK_VERSION = "2.3.0";
 
 type Json = Record<string, unknown>;
 

@@ -1,6 +1,6 @@
 {
   "name": "@gratux/sdk",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "TypeScript-first SDK for building Gratux & Gratux Pro Native extensions",
   "license": "MIT",
   "keywords": [

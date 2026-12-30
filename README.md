@@ -110,7 +110,7 @@ The Kotlin side is the authority for manifests and permissions (`ExtensionManife
 ## MCP tools (Gratux 1.4.0+, SDK 2.2)
 
 Offer a tool to AI apps connected to Gratux over MCP. Add `"mcp.tools"` to `permissions`,
-use `"activationEvents": ["onStartupFinished"]` and set `"engines": { "gratux": "^2.2.0" }`.
+use `"activationEvents": ["onStartupFinished"]` and set `"engines": { "gratux": "^2.3.0" }` for `window.showForm` and `recipe` installs, "^2.2.0" for `mcp.registerTool`.
 
 ```ts
 import { mcp, workspace } from "@gratux/sdk";
